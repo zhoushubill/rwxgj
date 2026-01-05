@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>小朋友任务打卡</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 小朋友任务打卡</h1>
+            <p>今日任务清单</p>
+        </header>
+
+        <!-- 图片上传区域 -->
+        <div class="upload-section">
+            <h3>📸 上传老师的任务图片</h3>
+            <input type="file" id="imageUpload" accept="image/*" multiple>
+            <label for="imageUpload" class="upload-btn">选择图片</label>
+            
+            <!-- 图片预览区域 -->
+            <div id="imagePreview" class="image-preview"></div>
+            
+            <!-- 识别按钮 -->
+            <button id="recognizeBtn" class="recognize-btn hidden">🔍 识别任务</button>
+        </div>
+
+        <!-- 自定义任务区域 -->
+        <div class="add-task-section">
+            <h3>✏️ 自定义添加任务</h3>
+            <div class="add-task-form">
+                <input type="text" id="taskName" placeholder="任务名称">
+                <input type="number" id="taskTime" placeholder="时长（分钟）" min="1">
+                <button id="addTaskBtn" class="add-btn">添加任务</button>
+            </div>
+        </div>
+
+        <!-- 任务列表 -->
+        <div class="task-list-section">
+            <h3>📋 今日任务</h3>
+            <div id="taskList" class="task-list">
+                <!-- 任务项将在这里动态生成 -->
+            </div>
+        </div>
+
+        <!-- 任务总体完成情况预览 -->
+        <div id="taskSummary" class="task-summary-section">
+            <h3>📊 任务总体情况</h3>
+            <div class="summary-content">
+                <div class="summary-item">
+                    <span class="summary-label">总任务数：</span>
+                    <span id="totalTasks">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">已完成：</span>
+                    <span id="completedTasks">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">待完成：</span>
+                    <span id="pendingTasks">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">预计总时长：</span>
+                    <span id="totalExpectedTime">0分钟</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制区域 -->
+        <div class="control-section">
+            <button id="startBtn" class="start-btn">🚀 开始任务</button>
+        </div>
+
+        <!-- 计时器区域 -->
+        <div id="timerSection" class="timer-section hidden">
+            <div class="timer-header">
+                <h3 id="currentTaskName">当前任务</h3>
+                <button id="skipBtn" class="skip-btn">⏭️ 跳过</button>
+            </div>
+            <div class="timer-display">
+                <div id="timer" class="timer">00:00</div>
+                <div id="taskStatus" class="task-status">准备开始</div>
+            </div>
+            <div class="timer-controls">
+                <button id="pauseBtn" class="control-btn">⏸️ 暂停</button>
+                <button id="resumeBtn" class="control-btn hidden">▶️ 继续</button>
+                <button id="completeBtn" class="complete-btn">✅ 完成任务</button>
+            </div>
+        </div>
+
+        <!-- 完成情况区域 -->
+        <div id="resultSection" class="result-section hidden">
+            <h2>🎉 所有任务完成！</h2>
+            <div id="resultDetails" class="result-details">
+                <!-- 完成情况将在这里显示 -->
+            </div>
+        </div>
+
+        <!-- 超时提示 -->
+        <div id="timeoutModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>⏰ 时间到啦！</h2>
+                <p>当前任务时间已结束，超时 <span id="timeoutTime">00:00</span></p>
+                <div class="modal-buttons">
+                    <button id="modalCompleteBtn" class="modal-btn complete-btn">✅ 完成任务</button>
+                    <button id="closeTimeoutModal" class="modal-btn">知道了</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 编辑任务模态框 -->
+        <div id="editModal" class="modal hidden">
+            <div class="modal-content">
+                <h2>✏️ 编辑任务</h2>
+                <input type="hidden" id="editTaskId">
+                <div class="edit-form">
+                    <div class="form-group">
+                        <label for="editTaskName">任务名称</label>
+                        <input type="text" id="editTaskName" placeholder="任务名称">
+                    </div>
+                    <div class="form-group">
+                        <label for="editTaskTime">时长（分钟）</label>
+                        <input type="number" id="editTaskTime" placeholder="时长（分钟）" min="1">
+                    </div>
+                </div>
+                <div class="modal-buttons">
+                    <button id="saveEditBtn" class="modal-btn complete-btn">💾 保存</button>
+                    <button id="cancelEditBtn" class="modal-btn">❌ 取消</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
